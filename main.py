@@ -808,7 +808,45 @@ def main():
         
     else:
         print("👋 Goodbye!")
+# ============================================
+# CLOUD MODE - Untuk Railway
+# ============================================
 
+def cloud_mode():
+    """Mode untuk running di cloud"""
+    import schedule
+    import time
+    import os
+    
+    print("=" * 60)
+    print("🚀 TRADING BOT - CLOUD MODE ACTIVE")
+    print("=" * 60)
+    print(f"📊 Scan setiap {SCAN_INTERVAL_MINUTES} menit")
+    print(f"🤖 Telegram: {'ENABLED' if TELEGRAM_BOT_TOKEN else 'DISABLED'}")
+    print("=" * 60)
+    
+    screener = SmartScreener()
+    
+    # Scan pertama kali
+    screener.scan_all_assets(scan_mode="fast")
+    
+    # Jadwalkan scan berikutnya
+    schedule.every(SCAN_INTERVAL_MINUTES).minutes.do(
+        lambda: screener.scan_all_assets(scan_mode="fast")
+    )
+    
+    # Loop forever
+    while True:
+        schedule.run_pending()
+        time.sleep(60)
 
 if __name__ == "__main__":
-    main()
+    import os
+    
+    # Deteksi apakah running di Railway
+    if os.environ.get('RAILWAY_ENVIRONMENT'):
+        # Mode Cloud - Auto scan
+        cloud_mode()
+    else:
+        # Mode Local - Menu interaktif
+        main()
