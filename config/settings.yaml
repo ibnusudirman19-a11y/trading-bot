@@ -1,0 +1,61 @@
+﻿telegram:
+  bot_token: "8733522950:AAGt3ZBJmh9RwbSDOerFrqzQYLyTCJ7eVXw"
+  chat_id: "7229539933"
+  enabled: true
+
+email:
+  enabled: false
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+  sender_email: ""
+  sender_password: ""
+  receiver_email: ""
+
+trading:
+  initial_capital: 10000000
+  max_positions: 5
+  max_position_size_pct: 0.20
+  risk_per_trade_pct: 0.02
+  auto_trade: false
+  paper_trade: true
+
+indicators:
+  rsi_period: 14
+  rsi_overbought: 70
+  rsi_oversold: 30
+  ema_fast: 9
+  ema_slow: 21
+  bb_period: 20
+  bb_std: 2
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+
+scan:
+  interval_minutes: 15
+  default_timeframe: "1d"
+  timeframes:
+    - "1m"
+    - "5m"
+    - "15m"
+    - "1h"
+    - "1d"
+
+alerts:
+  send_on_buy: true
+  send_on_sell: true
+  send_daily_report: true
+  send_weekly_report: true
+  min_confidence: 0.6
+
+watchlist:
+  stocks:
+    BBCA.JK: "Bank Central Asia"
+    TLKM.JK: "Telkom Indonesia"
+    BBRI.JK: "Bank Rakyat Indonesia"
+  gold:
+    GC=F: "Gold Futures"
+    XAUUSD=X: "Gold Spot"
+  crypto:
+    BTC-USD: "Bitcoin"
+    ETH-USD: "Ethereum"
